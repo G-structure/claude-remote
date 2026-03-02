@@ -10,16 +10,32 @@ A research project to understand, proxy, and potentially build alternative clien
 
 ```
 claude-remote/
-├── RESEARCH.md              # Overview / quick reference
-├── SCOPE.md                 # This file — project scope and feasibility
-├── cli.js                   # Unminified source (600K lines, 17MB)
-├── sdk-tools.d.ts           # TypeScript type definitions (85KB)
-└── docs/
-    ├── session-bridge.md    # REST API: session lifecycle, events, work polling
-    ├── websocket-bridge.md  # WebSocket: Chrome bridge, message types, pairing
-    ├── oauth-auth.md        # OAuth: PKCE flow, token storage, refresh, session keys
-    ├── tool-system.md       # Tool dispatch, MCP protocol, schemas, permissions
-    └── teleport-remote-env.md  # Teleport, --remote, environments, penguin mode
+├── RESEARCH.md                  # Overview / quick reference
+├── SCOPE.md                     # This file — project scope and feasibility
+├── cli.js                       # Unminified source (600K lines, 17MB, gitignored)
+├── sdk-tools.d.ts               # TypeScript type definitions (85KB)
+├── docs/
+│   ├── session-bridge.md        # REST API: session lifecycle, events, work polling
+│   ├── websocket-bridge.md      # WebSocket: Chrome bridge, message types, pairing
+│   ├── oauth-auth.md            # OAuth: PKCE flow, token storage, refresh, session keys
+│   ├── tool-system.md           # Tool dispatch, MCP protocol, schemas, permissions
+│   ├── teleport-remote-env.md   # Teleport, --remote, environments, penguin mode
+│   ├── env-vars-flags.md        # 130+ env vars, 50+ feature flags, all API endpoints
+│   └── web-research.md          # Official docs, community projects, security analysis
+└── src/                         # Deobfuscated source (14,454 lines, all syntax-valid)
+    ├── api/
+    │   └── sessions.js          # Session REST API (1,022 lines)
+    ├── auth/
+    │   └── oauth.js             # OAuth PKCE + token management (1,887 lines)
+    ├── bridge/
+    │   ├── websocket-bridge-client.js   # WebSocket bridge client (1,725 lines)
+    │   ├── session-bridge.js            # Session bridge + poll loop (2,950 lines)
+    │   ├── session-websocket.js         # Session subscribe WebSocket (725 lines)
+    │   └── native-socket-client.js      # Native socket + Chrome host (2,782 lines)
+    ├── mcp/
+    │   └── mcp-integration.js   # MCP server connection + tool registration (1,531 lines)
+    └── teleport/
+        └── teleport.js          # Teleport + remote session creation (1,832 lines)
 ```
 
 ---
